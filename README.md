@@ -20,8 +20,9 @@ More VR mods of flat games: [UnflatVR](https://unflatvr.com/), a directory of VR
   made from your disc: a `.cue`/`.bin` pair (recommended) or an `.iso`. Other releases are not supported.
   **Do not convert the `.bin` to `.iso`** (PowerISO and similar tools): the disc has thousands of padding sectors
   that the conversion drops, every file moves, and the game stays on a black screen. Use the `.cue`/`.bin` as it is.
-- **Your own PlayStation 2 BIOS**, dumped from your console (a `.bin` file). It is not included and cannot be
-  downloaded from here.
+- **Your own PlayStation 2 BIOS**, dumped from your console (a `.bin` file of **4 MB**, 4,194,304 bytes). It is not
+  included and cannot be downloaded from here. A 512 KB file (e.g. `scph7502.bin`) is a PlayStation 1 BIOS and does
+  not work; if the `bios` folder holds several files, the 4 MB one is used.
 - Windows 10/11 64-bit, a DirectX 11 graphics card.
 - A PC VR headset with an **OpenXR runtime** (SteamVR, or the Meta / Oculus PC app).
 - To drive: the **VR controllers** (left stick to steer, triggers for throttle and brake), or a **steering wheel** (optional, see below).
@@ -80,8 +81,11 @@ brake for players without pedals.
 
 - **Logitech wheels**: install Logitech Gaming Software or G HUB and set the wheel's rotation to **900°** there; the
   steering travel you drive with is then chosen in the VR options (*Wheel rotation*).
-- A **TH8A-style H-pattern shifter** is supported: each gear position selects that gear (with the game's manual
-  gearbox).
+- **H-pattern shifters** work with the game's manual gearbox: each gear position selects that gear (the game has 4
+  gears: 5th and 6th are its 4th; neutral is neutral). A separate USB shifter (Thrustmaster TH8A ...) is found by
+  itself. A shifter plugged into the wheel (Logitech G27, Driving Force Shifter on a G29 / G920, Fanatec ...) shows
+  up as wheel buttons: assign its gears once in the controls configurator (*H-shifter: 1st gear* ... *6th*: put the
+  lever in that gear).
 
 ## VR options
 
@@ -104,9 +108,16 @@ left / right to change, A to close. The choices are saved in `vr_options.txt`.
 
 ## Controls configurator
 
-**`Configure controls (VR).bat`** opens a separate VR app: put on the headset, choose an action, then press the button
-on the VR controller or on the wheel you want for it. Your layout is saved in `controls.txt` and used by the game the
-next time it starts. Delete `controls.txt` to go back to the default controls.
+**`Configure wheel (desktop).bat`** sets up the steering wheel in a normal window, without the headset: Up / Down (keys
+or the wheel's D-pad) to choose an action, Enter, then press the button, push the pedal or put the shifter in the gear
+you want for it; Delete clears an action, *Save and exit* keeps your layout.
+
+**`Configure controls (VR).bat`** is the same in VR, and also sets up the **VR controllers** (which can only be read
+with the headset on): put on the headset, choose an action, then press the button on the VR controller or on the
+wheel you want for it.
+
+Your layout is saved in `controls.txt` and used by the game the next time it starts. Delete `controls.txt` to go back
+to the default controls.
 
 ## License
 
